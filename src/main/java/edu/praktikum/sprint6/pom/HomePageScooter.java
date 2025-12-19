@@ -14,11 +14,11 @@ public class HomePageScooter {
         private final WebDriver webDriver;
         private final String url = "https://qa-scooter.praktikum-services.ru/";
         // Локатор для вопроса
-        private final By question = By.className("accordion__button");
+        //private final By question = By.className("accordion__button");
         // Локатор для ответа
-        private final By answer = By.className("accordion__panel");
+        //private final By answer = By.className("accordion__panel");
         // Локатор для верхней кнопки Заказать
-        private final By orderButtonHeader = By.xpath("//div[contains(@class, 'Header')]//button[text()='Заказать']");
+        //private final By orderButtonHeader = By.xpath("//div[contains(@class, 'Header')]//button[text()='Заказать']");
 
         public HomePageScooter(WebDriver webDriver) {
         this.webDriver = webDriver;

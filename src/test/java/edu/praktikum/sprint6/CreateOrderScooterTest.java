@@ -13,7 +13,7 @@ import java.util.stream.Stream;
 
 
 public class CreateOrderScooterTest {
-    private static final Logger log = LoggerFactory.getLogger(CreateOrderScooterTest.class);
+    //private static final Logger log = LoggerFactory.getLogger(CreateOrderScooterTest.class);
     @RegisterExtension
     public BrowserExtension browserExtension = new BrowserExtension();
 
@@ -24,7 +24,6 @@ public class CreateOrderScooterTest {
                         "Иван",
                         "Иванов",
                         "Москва Митинская 52",
-                        "Черкизовская",
                         "+79030000001",
                         "31.12.2025",
                         "Предварительно позвонить"
@@ -33,7 +32,6 @@ public class CreateOrderScooterTest {
                         "Анна",
                         "Сидорова",
                         "Москва Красная площадь",
-                        "Комсомольская",
                         "+79008007000",
                         "01.01.2026",
                         "Оставить у двери"
@@ -46,7 +44,6 @@ public class CreateOrderScooterTest {
     public void createOrderHeader(String name,
                             String lastName,
                             String Address,
-                            String metroField,
                             String phone,
                             String date,
                             String comment) {
@@ -58,7 +55,7 @@ public class CreateOrderScooterTest {
                 .enterNameField(name)
                 .enterLastNameField(lastName)
                 .enterAddress(Address)
-                .selectMetroStation(metroField)
+                .selectMetroStation()
                 .enterPhone(phone)
                 .clickNext()
                 .selectDateField(date)
@@ -90,7 +87,7 @@ public class CreateOrderScooterTest {
                 .enterNameField(name)
                 .enterLastNameField(lastName)
                 .enterAddress(Address)
-                .selectMetroStation(metroField)
+                .selectMetroStation()
                 .enterPhone(phone)
                 .clickNext()
                 .selectDateField(date)
