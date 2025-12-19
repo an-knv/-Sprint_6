@@ -30,7 +30,7 @@ public class CreateOrder {
     private final By commentField = By.xpath(".//input[@placeholder='Комментарий для курьера']");
     private final By orderButton = By.xpath(".//button[text()='Заказать' and @class='Button_Button__ra12g Button_Middle__1CSJM']");
     private final By confirmButton = By.xpath(".//button[text()='Да']");
-    private final By orderSuccess = By.xpath("//div[contains(text(), 'Заказ оформлен')]");
+    private final By orderSuccess = By.xpath("//div[contains(text(), 'Заказ оформлен')]");;
 
 
     public CreateOrder(WebDriver webDriver) {
@@ -40,6 +40,10 @@ public class CreateOrder {
     public CreateOrder open() {
         webDriver.get(url);
         return this;
+    }
+    public String getUrl() {
+        return url;
+    }
 
     //Метод для принятия кук
     public CreateOrder clickConfirm() {
@@ -74,7 +78,7 @@ public class CreateOrder {
         return this;
     }
     // метод заполнения станции метро
-    public CreateOrder selectMetroStation() {
+    public CreateOrder selectMetroStation(String metroStation) {
         webDriver.findElement(metroField).sendKeys(Keys.ARROW_DOWN);
         webDriver.findElement(metroField).sendKeys(Keys.ENTER);
         return this;
