@@ -96,7 +96,7 @@ public class CreateOrderScooterTest {
                 .clickNext()
                 .selectDateField(date)
                 .selectPeriod()
-                .selectOnePeriod()
+                .selectPeriodFourDaysOption()
                 .selectGreyColorCheckbox()
                 .enterCommentField(comment)
                 .selectOrderButton()

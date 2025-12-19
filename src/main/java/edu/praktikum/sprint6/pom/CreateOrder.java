@@ -1,11 +1,6 @@
 package edu.praktikum.sprint6.pom;
 
 import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
-import java.time.Duration;
-import java.util.List;
 
 public class CreateOrder {
     private final WebDriver webDriver;
@@ -116,6 +111,13 @@ public class CreateOrder {
     public CreateOrder selectOnePeriod() {
         webDriver.findElement(periodField).click();
         webDriver.findElement(periodOneDayOption).click();
+
+        return this;
+    }
+    //для выбора периода аренды
+    public CreateOrder selectPeriodFourDaysOption() {
+        webDriver.findElement(periodField).click();
+        webDriver.findElement(periodFourDaysOption).click();
 
         return this;
     }
