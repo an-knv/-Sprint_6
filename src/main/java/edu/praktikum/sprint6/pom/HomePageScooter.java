@@ -28,9 +28,7 @@ public class HomePageScooter {
             webDriver.get(url);
             return this;
         }
-        public String getUrl() {
-        return url;
-    }
+
 
 
 

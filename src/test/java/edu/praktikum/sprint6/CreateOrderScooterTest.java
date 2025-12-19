@@ -6,14 +6,13 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+
 
 import java.util.stream.Stream;
 
 
 public class CreateOrderScooterTest {
-    //private static final Logger log = LoggerFactory.getLogger(CreateOrderScooterTest.class);
+
     @RegisterExtension
     public BrowserExtension browserExtension = new BrowserExtension();
 
@@ -75,7 +74,6 @@ public class CreateOrderScooterTest {
     public void createOrderFooter(String name,
                             String lastName,
                             String Address,
-                            String metroField,
                             String phone,
                             String date,
                             String comment) {
