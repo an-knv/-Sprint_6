@@ -11,7 +11,6 @@ import org.slf4j.LoggerFactory;
 
 import java.util.stream.Stream;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class CreateOrderScooterTest {
     private static final Logger log = LoggerFactory.getLogger(CreateOrderScooterTest.class);
