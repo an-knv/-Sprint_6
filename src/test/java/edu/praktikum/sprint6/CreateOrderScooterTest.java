@@ -1,7 +1,9 @@
 package edu.praktikum.sprint6;
 
 import edu.praktikum.sprint6.extensions.BrowserExtension;
-import edu.praktikum.sprint6.pom.CreateOrder;
+import edu.praktikum.sprint6.pom.CreateOrderPageScooter;
+import edu.praktikum.sprint6.pom.HomePageScooter;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -9,6 +11,8 @@ import org.junit.jupiter.params.provider.MethodSource;
 
 
 import java.util.stream.Stream;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
 public class CreateOrderScooterTest {
@@ -46,12 +50,13 @@ public class CreateOrderScooterTest {
                             String phone,
                             String date,
                             String comment) {
-
-        CreateOrder objOrderPage = new CreateOrder(browserExtension.getWebDriver());
-        objOrderPage.open()
+        HomePageScooter objHomePage = new HomePageScooter(browserExtension.getWebDriver());
+        objHomePage.open()
                 .clickConfirm()
-                .clickOrderButtonHeader()
-                .enterNameField(name)
+                .clickOrderButtonHeader();
+
+        CreateOrderPageScooter objOrderPage = new CreateOrderPageScooter(browserExtension.getWebDriver());
+        objOrderPage.enterNameField(name)
                 .enterLastNameField(lastName)
                 .enterAddress(Address)
                 .selectMetroStation()
@@ -63,9 +68,9 @@ public class CreateOrderScooterTest {
                 .selectBlackColorCheckbox()
                 .enterCommentField(comment)
                 .selectOrderButton()
-                .selectConfirmButton()
-                .selectOrderSuccess()
+                .isOrderSuccess()
         ;
+        Assertions.assertTrue(objOrderPage.isOrderSuccess());
 
     }
     //проверка нижней кнопки
@@ -78,11 +83,12 @@ public class CreateOrderScooterTest {
                             String date,
                             String comment) {
 
-        CreateOrder objOrderPage = new CreateOrder(browserExtension.getWebDriver());
-        objOrderPage.open()
+        HomePageScooter homePage = new HomePageScooter(browserExtension.getWebDriver());
+        homePage.open()
                 .clickConfirm()
-                .clickOrderButtonFooter()
-                .enterNameField(name)
+                .clickOrderButtonFooter();
+        CreateOrderPageScooter objOrderPage = new CreateOrderPageScooter(browserExtension.getWebDriver());
+        objOrderPage.enterNameField(name)
                 .enterLastNameField(lastName)
                 .enterAddress(Address)
                 .selectMetroStation()
@@ -95,8 +101,8 @@ public class CreateOrderScooterTest {
                 .enterCommentField(comment)
                 .selectOrderButton()
                 .selectConfirmButton()
-                .selectOrderSuccess()
+                .isOrderSuccess()
         ;
-
+        assertTrue(objOrderPage.isOrderSuccess());
     }
 }

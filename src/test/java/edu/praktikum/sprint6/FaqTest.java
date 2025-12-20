@@ -41,7 +41,7 @@ public class FaqTest {
 
     @ParameterizedTest
     @MethodSource("FAQTestData")
-    public void TestAccordion(int questionId, String expectedAnswer) {
+    public void testAccordion(int questionId, String expectedAnswer) {
 
 
         // Создали объект класса главной страницы
